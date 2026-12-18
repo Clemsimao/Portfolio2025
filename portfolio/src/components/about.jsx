@@ -12,7 +12,6 @@ const About = () => {
 
       <div className='apropos'>
         <figure className='portrait'>
-          {/* TODO (Clément) : photo plus grande attendue, voir assets.js */}
           <Image src={assets.profile_img} alt='Clément Simao' loading='eager' />
           <figcaption>Apps mobiles · web · jeux</figcaption>
         </figure>
