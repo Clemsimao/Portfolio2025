@@ -1,4 +1,3 @@
-'use client'
 import About from "../components/about";
 import Contact from "../components/contact";
 import Footer from "../components/footer";
@@ -9,11 +8,14 @@ import Work from "../components/work";
 export default function Home() {
   return (
     <>
+      <div className="halo" aria-hidden="true"></div>
       <Navbar />
-      <Header />
-      <About />
-      <Work />
-      <Contact />
+      <main>
+        <Header />
+        <About />
+        <Work />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

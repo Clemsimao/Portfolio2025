@@ -1,23 +1,14 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
-import React, { useEffect, useState } from "react";
 
+// Le ThemeProvider est rendu d'emblee : son script anti-flash part avec le HTML du serveur
+// et pose le theme avant le premier affichage. (Le monter apres coup provoquait l'erreur
+// React « Encountered a script tag while rendering React component ».)
+// suppressHydrationWarning est pose sur <html> dans layout.js.
 export function Providers({ children }) {
-  const [mounted, setMounted] = useState(false);
-
-  // useEffect only runs on the client, so now we can safely show the UI
-  // This prevents the hydration mismatch warning
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       {children}
     </ThemeProvider>
   );

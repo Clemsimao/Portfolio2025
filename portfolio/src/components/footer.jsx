@@ -1,27 +1,20 @@
-import { assets } from '@/assets/assets'
-import Image from 'next/image'
-import React from 'react'
+import { Mail } from 'lucide-react'
 
 const Footer = () => {
   return (
-    <div className='mt-20'>
-      <div className='text-center'>
-        <Image src={assets.logo} alt='' className='w-36 mx-auto mb-2' />
-
-        <div className='w-max flex items-center gap-2 mx-auto'>
-          <Image src={assets.mail_icon} alt='' className='w-6' />
-          <a href="mailto:clementsimao@gmail.com" className="hover:underline">clementsimao@gmail.com</a>
+    <footer className='pied'>
+      <a className='logo' href='#top'>Clément<b>.</b></a><br />
+      <a className='mail' href='mailto:clementsimao@gmail.com'>
+        <Mail aria-hidden='true' size={18} strokeWidth={1.8} />clementsimao@gmail.com
+      </a>
+      <div className='bas'>
+        <span>© 2026 Clément Simao</span>
+        <div>
+          <a target='_blank' rel='noopener noreferrer' href='https://github.com/Clemsimao'>GitHub</a>
+          <a target='_blank' rel='noopener noreferrer' href='https://www.linkedin.com/in/clemsimao/'>LinkedIn</a>
         </div>
       </div>
-
-      <div className='text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6'>
-        <p>© 2026 — Portfolio développé avec 🧡 — Tous droits réservés</p>
-        <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0'>
-          <li><a target='_blank' rel='noopener noreferrer' href="https://github.com/Clemsimao">GitHub</a></li>
-          <li><a target='_blank' rel='noopener noreferrer' href="https://www.linkedin.com/in/clemsimao/">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
+    </footer>
   )
 }
 

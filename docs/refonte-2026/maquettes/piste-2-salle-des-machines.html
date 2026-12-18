@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Simao · vignette piste 2 « Salle des machines »</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Piste 2 « Salle des machines » : le portfolio est le tableau d'état des projets.
+   Ambre = en service (en test), menthe = en ligne publiquement, gris = en chantier. La couleur dit l'état, rien d'autre. */
+:root{--charbon:#0F1116;--bandeau:#171A21;--filet:#ffffff17;--texte:#E6E4DE;--doux:#8D929E;--ambre:#F0A44B;--menthe:#62E0A6;--chantier:#5A606C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--charbon);color:var(--texte);font-family:'Martian Mono',monospace;font-size:13px;min-height:100vh}
+.page{max-width:1280px;margin:0 auto;padding:28px 40px}
+header{display:flex;justify-content:space-between;color:var(--doux);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--filet);padding-bottom:16px}
+header b{color:var(--texte)}
+.pouls{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ambre);margin-right:8px;box-shadow:0 0 0 0 #f0a44b88;animation:p 2.4s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px #f0a44b00}}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-variation-settings:"wdth" 75;font-size:clamp(44px,6.6vw,92px);line-height:.92;letter-spacing:-.02em;margin:64px 0 20px;max-width:15ch}
+h1 span{color:var(--ambre)}
+.sous{color:var(--doux);max-width:60ch;line-height:1.7;margin-bottom:54px}
+.tableau{border:1px solid var(--filet);border-radius:6px;overflow:hidden}
+.ligne{display:grid;grid-template-columns:120px 1fr 1fr 220px 130px;gap:18px;align-items:center;padding:15px 20px;border-top:1px solid var(--filet)}
+.ligne:first-child{border-top:0;color:var(--doux);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;background:var(--bandeau)}
+.ligne .nom{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;font-variation-settings:"wdth" 85}
+.ligne .d{color:var(--doux)}
+.trace{height:22px}
+.etat{display:flex;align-items:center;gap:8px;justify-self:end;font-size:11px;text-transform:uppercase}
+.etat i{width:8px;height:8px;border-radius:2px}
+@media (max-width:900px){.ligne{grid-template-columns:1fr auto}.ligne .d,.trace,.ligne .u{display:none}}
+@media (prefers-reduced-motion:reduce){.pouls{animation:none}}
+</style>
+</head>
+<body><div class="page">
+<header><span><span class="pouls"></span><b>clément simao</b> · salle des machines</span><span>projets · parcours · contact</span></header>
+<h1>Tout ce que je code finit <span>en service.</span></h1>
+<p class="sous">Développeur et alternant en cybersécurité. Mes apps mobiles, mes jeux et mes applications web, suivis comme un parc en production. Voici leur état.</p>
+<div class="tableau">
+  <div class="ligne"><span>Unité</span><span>Projet</span><span class="u">Rôle</span><span class="u">Activité 30 j</span><span style="justify-self:end">État</span></div>
+  <div class="ligne"><span class="d">mobile</span><span class="nom">Skroll</span><span class="d u">jeu de soirée, Flutter</span><svg class="trace" viewBox="0 0 200 22"><polyline fill="none" stroke="#F0A44B" stroke-width="1.5" points="0,18 20,15 40,16 60,9 80,12 100,5 120,8 140,4 160,10 180,6 200,3"/></svg><span class="etat"><i style="background:var(--ambre)"></i>en service</span></div>
+  <div class="ligne"><span class="d">web</span><span class="nom">CinéPick</span><span class="d u">séances à côté, PWA</span><svg class="trace" viewBox="0 0 200 22"><polyline fill="none" stroke="#62E0A6" stroke-width="1.5" points="0,14 20,12 40,13 60,11 80,8 100,9 120,7 140,8 160,5 180,6 200,4"/></svg><span class="etat"><i style="background:var(--menthe)"></i>en ligne</span></div>
+  <div class="ligne"><span class="d">web</span><span class="nom">Trackly</span><span class="d u">bibliothèque de médias</span><svg class="trace" viewBox="0 0 200 22"><polyline fill="none" stroke="#F0A44B" stroke-width="1.5" points="0,19 20,19 40,17 60,18 80,12 100,14 120,9 140,11 160,7 180,8 200,6"/></svg><span class="etat"><i style="background:var(--ambre)"></i>en service</span></div>
+  <div class="ligne"><span class="d">mobile</span><span class="nom">Flamingo Hustle</span><span class="d u">jeu à un bouton, Expo</span><svg class="trace" viewBox="0 0 200 22"><polyline fill="none" stroke="#5A606C" stroke-width="1.5" points="0,20 40,19 80,17 120,14 160,10 200,5"/></svg><span class="etat"><i style="background:var(--chantier)"></i>en chantier</span></div>
+</div>
+</div></body></html>

@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Monitor } from "lucide-react";
+
+const choix = [
+    { valeur: "light", label: "Clair", Icone: Sun },
+    { valeur: "dark", label: "Sombre", Icone: Moon },
+    { valeur: "system", label: "Système", Icone: Monitor },
+];
 
 export default function ThemeToggle() {
     const { theme, setTheme } = useTheme();
@@ -10,11 +16,11 @@ export default function ThemeToggle() {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
 
+    // Le thème choisi n'est connu que côté client : on affiche son icône après le montage.
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         function handleClickOutside(event) {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -22,70 +28,42 @@ export default function ThemeToggle() {
             }
         }
         document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [dropdownRef]);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
 
-    if (!mounted) {
-        return (
-            <div className="w-10 h-10 border border-gray-500 rounded-full flex items-center justify-center ml-4">
-                <Sun className="w-5 h-5 text-gray-600" />
-            </div>
-        );
-    }
-
-    const icons = {
-        light: <Sun className="w-5 h-5" />,
-        dark: <Moon className="w-5 h-5" />,
-        system: <Monitor className="w-5 h-5" />,
-    };
+    const actuel = choix.find((c) => c.valeur === theme) ?? choix[2];
+    const Icone = mounted ? actuel.Icone : Sun;
 
     return (
-        <div className="relative ml-4 z-50" ref={dropdownRef}>
+        <div className="relative" ref={dropdownRef}>
             <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center justify-center w-10 h-10 border border-gray-500 rounded-full bg-white/50 backdrop-blur-sm hover:bg-white/80 transition-colors"
+                className="rond"
                 aria-label="Changer le thème"
+                aria-haspopup="menu"
+                aria-expanded={isOpen}
             >
-                {theme === "system" ? icons.system : theme === "dark" ? icons.dark : icons.light}
+                <Icone aria-hidden="true" />
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden flex flex-col z-50">
-                    <button
-                        onClick={() => {
-                            setTheme("light");
-                            setIsOpen(false);
-                        }}
-                        className={`flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition-colors text-sm font-Ovo ${theme === "light" ? "text-blue-600 bg-blue-50" : "text-gray-700"
-                            }`}
-                    >
-                        <Sun className="w-4 h-4" />
-                        Clair
-                    </button>
-                    <button
-                        onClick={() => {
-                            setTheme("dark");
-                            setIsOpen(false);
-                        }}
-                        className={`flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition-colors text-sm font-Ovo ${theme === "dark" ? "text-blue-600 bg-blue-50" : "text-gray-700"
-                            }`}
-                    >
-                        <Moon className="w-4 h-4" />
-                        Sombre
-                    </button>
-                    <button
-                        onClick={() => {
-                            setTheme("system");
-                            setIsOpen(false);
-                        }}
-                        className={`flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition-colors text-sm font-Ovo ${theme === "system" ? "text-blue-600 bg-blue-50" : "text-gray-700"
-                            }`}
-                    >
-                        <Monitor className="w-4 h-4" />
-                        Système
-                    </button>
+                <div className="theme-menu" role="menu">
+                    {choix.map(({ valeur, label, Icone: I }) => (
+                        <button
+                            key={valeur}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={theme === valeur}
+                            onClick={() => {
+                                setTheme(valeur);
+                                setIsOpen(false);
+                            }}
+                        >
+                            <I className="w-4 h-4" aria-hidden="true" />
+                            {label}
+                        </button>
+                    ))}
                 </div>
             )}
         </div>

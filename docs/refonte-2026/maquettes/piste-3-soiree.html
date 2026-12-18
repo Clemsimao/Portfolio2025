@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Simao · vignette piste 3 « Salle de jeux »</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Piste 3 « Salle de jeux » : le portfolio est un salon de jeu. Le visiteur est le joueur,
+   les projets sont des cartes qu'on retourne. Nuit prune, néons doux, formes rondes. */
+:root{--nuit:#1E1238;--nuit2:#2D1D52;--ivoire:#FFF4E6;--lavande:#C9BBE6;--corail:#FF6B5B;--citron:#F7E36A;--lagon:#2FD3C1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(90% 70% at 70% 20%,#3a2468,var(--nuit) 65%);color:var(--ivoire);font-family:'Fredoka',sans-serif;min-height:100vh;overflow-x:hidden}
+.page{max-width:1280px;margin:0 auto;padding:28px 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:100vh}
+header{position:absolute;top:28px;left:40px;right:40px;display:flex;justify-content:space-between;font-weight:500;color:var(--lavande)}
+header b{font-family:'Bagel Fat One',cursive;font-weight:400;color:var(--ivoire);font-size:22px}
+.joueur{display:inline-flex;gap:10px;align-items:center;background:var(--nuit2);border-radius:30px;padding:8px 16px 8px 8px;font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:26px}
+.joueur i{width:26px;height:26px;border-radius:50%;background:var(--citron);display:grid;place-items:center;color:var(--nuit);font-style:normal;font-size:13px}
+h1{font-family:'Bagel Fat One',cursive;font-weight:400;font-size:clamp(50px,7vw,100px);line-height:.95;letter-spacing:-.01em}
+h1 span{color:var(--corail)}
+p{color:var(--lavande);font-size:19px;line-height:1.55;max-width:34ch;margin:24px 0 32px}
+.bouton{display:inline-block;background:var(--corail);color:var(--nuit);font-weight:600;font-size:18px;border-radius:40px;padding:16px 30px;text-decoration:none;box-shadow:0 6px 0 #c94a3d}
+.table{position:relative;height:460px}
+.carte{position:absolute;width:210px;height:290px;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -14px #0009;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.carte:hover{transform:translateY(-16px) rotate(0)!important}
+.carte small{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.carte b{font-family:'Bagel Fat One',cursive;font-weight:400;font-size:34px;line-height:1}
+.dos{background:var(--nuit2);border:2px solid #4a3880;background-image:radial-gradient(circle at 50% 50%,#ffffff10 2px,#0000 3px);background-size:18px 18px;left:0;top:90px;transform:rotate(-14deg);display:grid;place-items:center}
+.dos span{width:70px;height:70px;border-radius:50%;background:var(--corail);display:grid;place-items:center;font-family:'Bagel Fat One';font-size:34px;color:var(--nuit)}
+.c1{background:var(--citron);color:var(--nuit);left:120px;top:40px;transform:rotate(-4deg)}
+.c2{background:var(--lagon);color:var(--nuit);left:250px;top:110px;transform:rotate(9deg)}
+@media (max-width:900px){.page{grid-template-columns:1fr;padding-top:110px}.table{height:400px}}
+@media (prefers-reduced-motion:reduce){.carte{transition:none}}
+</style>
+</head>
+<body>
+<header><b>clément.</b><span>Les cartes · Le parcours · Me défier</span></header>
+<div class="page">
+  <div>
+    <span class="joueur"><i>?</i>JOUEUR 2 : VOUS</span>
+    <h1>À vous de jouer, <span>je code la partie.</span></h1>
+    <p>Je fais des apps mobiles, des applications web et surtout des jeux. Retournez une carte pour voir ce qu'il y a derrière.</p>
+    <a class="bouton" href="#">Tirer une carte</a>
+  </div>
+  <div class="table">
+    <div class="carte dos"><span>C</span></div>
+    <div class="carte c1"><small>App mobile · Flutter</small><b>Skroll</b><small>Le jeu de soirée</small></div>
+    <div class="carte c2"><small>App mobile · Expo</small><b>Flamingo Hustle</b><small>Un seul bouton</small></div>
+  </div>
+</div>
+</body></html>

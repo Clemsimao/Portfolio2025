@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Simao · maquette piste 1 « L'Étagère »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Piste 1 « L'Étagère ».
+   Principe repris de Trackly : le châssis reste neutre, ce sont les projets qui portent la couleur.
+   GRAMMAIRE : la SILHOUETTE code le support (téléphone ou navigateur) ;
+   la COULEUR est celle de l'identité propre de chaque app. Jamais l'inverse. */
+:root{
+  --beton:#DAD9D4;      /* fond de page : gris béton, ni crème ni blanc */
+  --plaque:#E7E6E1;     /* surfaces */
+  --encre:#151517;      /* texte */
+  --doux:#56554F;       /* texte secondaire, 6,3:1 sur béton */
+  --filet:#BEBCB5;
+  --bois:#C7A373;       /* chant de l'étagère, contreplaqué */
+  --bois-fonce:#9C7A4E;
+  --accent:var(--encre); /* remplacé par la couleur du projet survolé */
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --texte:'Instrument Sans',system-ui,sans-serif;
+  --mono:'Martian Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--beton);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.page{max-width:1280px;margin:0 auto;padding:0 40px}
+
+/* En-tête */
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.marque{font-family:var(--display);font-weight:800;font-size:21px;font-variation-settings:"wdth" 85;text-decoration:none;letter-spacing:-.01em}
+.marque span{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--accent);margin-left:4px;transition:background .3s}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:15px;color:var(--doux)}
+nav a:hover{color:var(--encre)}
+
+/* Accroche */
+.accroche{padding:56px 0 8px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:end}
+.accroche .mono{color:var(--doux);margin-bottom:22px}
+h1{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(46px,7.4vw,104px);line-height:.9;letter-spacing:-.025em}
+h1 em{font-style:normal;background:linear-gradient(180deg,#0000 80%,var(--accent) 80% 90%,#0000 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .3s}
+.accroche p{color:var(--doux);font-size:16px}
+.accroche p strong{color:var(--encre);font-weight:600}
+
+/* L'étagère : la signature */
+.etagere{position:relative;margin-top:56px;padding:0 12px}
+.objets{display:flex;align-items:flex-end;justify-content:center;gap:72px;min-height:300px;position:relative;z-index:2}
+.planche{height:22px;border-radius:2px;background:
+  repeating-linear-gradient(180deg,var(--bois) 0 3px,#B48F5E 3px 4px);box-shadow:0 14px 24px -10px rgba(40,30,10,.35)}
+.planche::after{content:"";display:block;height:6px;margin:0 8px;background:linear-gradient(#0000002e,#0000)}
+.objet{position:relative;background:none;border:0;cursor:pointer;text-decoration:none;display:block;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.objet:hover,.objet:focus-visible,.objet.actif{transform:translateY(-14px)}
+.objet::after{content:"";position:absolute;left:10%;right:10%;bottom:-2px;height:8px;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(4px);z-index:-1;transition:opacity .35s}
+.objet:hover::after{opacity:.4}
+
+/* Silhouette : téléphone */
+.tel{width:132px;height:268px;border-radius:26px;padding:7px;background:#1c1c1f}
+.tel .ecran{height:100%;border-radius:20px;overflow:hidden;position:relative}
+.tel .ecran::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:10px;margin-left:-19px;border-radius:6px;background:#1c1c1f;z-index:3}
+/* Silhouette : navigateur */
+.nav{width:320px;height:220px;border-radius:10px;background:#fff;border:1px solid #c9c7c0;overflow:hidden}
+.nav .barre{height:22px;background:#efeeea;display:flex;gap:5px;align-items:center;padding:0 9px;border-bottom:1px solid #dddbd4}
+.nav .barre i{width:7px;height:7px;border-radius:50%;background:#cfcdc6}
+
+
+/* Écrans : chaque app dans ses propres couleurs */
+.skroll{background:radial-gradient(120% 70% at 50% 30%,#2a2463,#1B1740 60%,#130F30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.skroll .logo{font-family:var(--display);font-weight:800;font-size:30px;color:#F03355;letter-spacing:-.02em}
+.skroll .pill{width:84px;height:20px;border-radius:10px;background:#2f2a5c;display:flex;align-items:center;padding-left:8px;font:600 8px var(--texte);color:#e9e6ff;letter-spacing:.06em}
+.flamingo{background:linear-gradient(#F4D9A8 0 46%,#2A1B4A 46%);position:relative}
+.flamingo .soleil{position:absolute;top:58px;left:22px;width:46px;height:46px;border-radius:50%;background:#FFB627}
+.flamingo .eau{position:absolute;top:46%;left:0;right:0;height:16px;background:#12C4B4}
+.flamingo .noix{position:absolute;bottom:52px;left:50%;margin-left:-30px;width:60px;height:56px;border-radius:50% 50% 46% 46%;background:#7a4a2a;box-shadow:inset -6px -6px 0 #5e3820}
+.flamingo .score{position:absolute;top:28px;width:100%;text-align:center;font:800 17px var(--display);color:#FF4F8B}
+.cine{background:#f7f2e9;display:flex;align-items:center;justify-content:center}
+.cine .ticket{width:92px;height:56px;background:#efb84f;border-radius:5px;transform:rotate(-7deg);display:flex;flex-direction:column;justify-content:center;padding-left:12px;position:relative;box-shadow:0 8px 14px rgba(0,0,0,.15)}
+.cine .ticket::before,.cine .ticket::after{content:"";position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:#f7f2e9}
+.cine .ticket::before{left:-5px}.cine .ticket::after{right:-5px}
+.cine .ticket b{font:700 22px 'Fraunces',Georgia,serif;color:#18201e}
+.cine .ticket small{font:600 6px var(--texte);letter-spacing:.12em;color:#18201e}
+.trackly{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:16px}
+.trackly i{aspect-ratio:2/3;border-radius:3px;display:block}
+.trackly .lbl{grid-column:1/-1;height:7px;width:60%;border-radius:4px;background:#2c67dc}
+
+/* Légende sous l'étagère */
+.legende{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 12px 0;min-height:64px}
+.legende .nom{font-family:var(--display);font-weight:700;font-size:26px;font-variation-settings:"wdth" 85}
+.legende .nom::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent);margin-right:12px;vertical-align:2px;transition:background .3s}
+.legende .quoi{color:var(--doux);flex:1}
+.legende .mono{color:var(--doux)}
+.code-silhouettes{display:flex;gap:18px;color:var(--doux);margin:30px 12px 0;padding-top:16px;border-top:1px solid var(--filet)}
+
+/* Index des projets */
+section{padding:120px 0 0}
+h2{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 80;font-size:48px;letter-spacing:-.02em;line-height:1}
+.tete{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+.tete p{color:var(--doux);max-width:420px}
+.index{list-style:none;border-top:1.5px solid var(--encre)}
+.index li{display:grid;grid-template-columns:28px 210px 1fr 260px 130px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--filet);transition:background .2s}
+.index li:hover{background:var(--plaque)}
+.index .sil{width:14px;height:22px;border:2px solid var(--encre);border-radius:4px}
+.index .sil.w{width:22px;height:16px;border-radius:2px}
+.index .n{font-family:var(--display);font-weight:700;font-size:21px;font-variation-settings:"wdth" 85;display:flex;align-items:center;gap:10px}
+.index .n i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.index .d{color:var(--doux);font-size:15.5px}
+.index .s{color:var(--doux)}
+.etat{justify-self:end;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:20px;border:1px solid var(--filet);white-space:nowrap}
+.etat.ligne{background:var(--encre);color:var(--beton);border-color:var(--encre)}
+
+/* Parcours */
+.parcours{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--encre)}
+.parcours div{padding:22px 28px 0 0}
+.parcours div+div{padding-left:28px;border-left:1px solid var(--filet)}
+.parcours .mono{color:var(--doux)}
+.parcours h3{font-family:var(--display);font-weight:700;font-size:23px;font-variation-settings:"wdth" 85;margin:10px 0 8px;line-height:1.15}
+.parcours p{color:var(--doux);font-size:15.5px}
+
+/* Contact */
+.contact{padding:140px 0 60px}
+.contact .mail{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(40px,6.4vw,92px);letter-spacing:-.025em;text-decoration:none;line-height:1;display:inline-block;border-bottom:6px solid var(--accent);transition:border-color .3s}
+.contact .liens{display:flex;gap:30px;margin-top:34px;color:var(--doux)}
+footer{display:flex;justify-content:space-between;color:var(--doux);padding:22px 0 30px;border-top:1px solid var(--filet);font-size:14px}
+
+@media (max-width:980px){
+  .accroche{grid-template-columns:1fr}
+  .objets{overflow-x:auto;justify-content:flex-start;padding:30px 4px 0;scroll-snap-type:x mandatory}
+  .objet{flex:none;scroll-snap-align:center}
+  .index li{grid-template-columns:24px 1fr auto;row-gap:4px}
+  .index .d,.index .s{grid-column:2/-1}
+  .parcours{grid-template-columns:1fr}
+  .parcours div+div{border-left:0;padding-left:0;border-top:1px solid var(--filet);margin-top:22px}
+  .legende{flex-wrap:wrap}
+}
+@media (max-width:600px){ .page{padding:0 20px} header{flex-direction:column;align-items:flex-start;gap:10px} nav{gap:18px} .tete{flex-direction:column;gap:10px} .index li{grid-template-columns:24px 1fr} .index .etat{grid-column:2;justify-self:start} .contact .mail{font-size:clamp(28px,8.6vw,40px);border-bottom-width:4px;word-break:break-all} .code-silhouettes{flex-wrap:wrap;gap:6px 16px} footer{flex-direction:column;gap:6px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} .objet:hover,.objet.actif{transform:none} }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="marque" href="#">Clément Simao<span></span></a>
+    <nav><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="accroche">
+    <div>
+      <p class="mono">Développeur · alternant en cybersécurité</p>
+      <h1>Des apps qu'on garde <em>sur son téléphone.</em> Et quelques jeux.</h1>
+    </div>
+    <p>Je conçois et je code des <strong>apps mobiles</strong>, des <strong>jeux</strong> et des <strong>applications web installables</strong>, chacune avec son identité. Survolez l'étagère.</p>
+  </div>
+
+  <div class="etagere" aria-label="Projets sur l'étagère">
+    <div class="objets">
+      <a class="objet tel actif" href="#projets" data-c="#F03355" data-nom="Skroll" data-quoi="Le jeu de soirée entre amis, en local ou sur plusieurs téléphones." data-stack="Flutter · Firebase · iOS / Android">
+        <div class="ecran skroll"><span class="logo">SKROLL</span><span class="pill">ALEX</span><span class="pill">CHLOÉ</span></div></a>
+      <a class="objet tel" href="#projets" data-c="#EFB84F" data-nom="CinéPick" data-quoi="Ton film, ta séance, en deux clics : le cinéma le plus proche et ses horaires." data-stack="React · Vite · PWA · Firebase">
+        <div class="ecran cine"><div class="ticket"><small>FILM</small><b>20:45</b></div></div></a>
+      <a class="objet nav" href="#projets" data-c="#2C67DC" data-nom="Trackly" data-quoi="Jeux, séries, films et livres dans une seule bibliothèque, avec le temps qu'il reste." data-stack="React · NestJS · Postgres · PWA">
+        <div class="barre"><i></i><i></i><i></i></div>
+        <div class="trackly"><span class="lbl"></span><i style="background:#3d5a80"></i><i style="background:#c97b4a"></i><i style="background:#2e4d3a"></i><i style="background:#8a3b4c"></i><i style="background:#d9b44a"></i><i style="background:#5b4a8a"></i><i style="background:#1f6f78"></i><i style="background:#b5523b"></i><i style="background:#44505c"></i><i style="background:#9a8a5a"></i></div></a>
+      <a class="objet tel" href="#projets" data-c="#FF4F8B" data-nom="Flamingo Hustle" data-quoi="Un jeu à un seul bouton : bâtir l'empire du jus de coco, un QG après l'autre." data-stack="React Native · Expo">
+        <div class="ecran flamingo"><span class="soleil"></span><span class="eau"></span><span class="score">612 480 $</span><span class="noix"></span></div></a>
+    </div>
+    <div class="planche"></div>
+    <div class="legende" aria-live="polite">
+      <span class="nom" id="l-nom">Skroll</span>
+      <span class="quoi" id="l-quoi">Le jeu de soirée entre amis, en local ou sur plusieurs téléphones.</span>
+      <span class="mono" id="l-stack">Flutter · Firebase · iOS / Android</span>
+    </div>
+    <div class="code-silhouettes mono"><span>La forme dit le support :</span><span>▯ app mobile</span><span>▭ application web</span></div>
+  </div>
+
+  <section id="projets">
+    <div class="tete"><h2>Sur l'étagère</h2><p>Chaque projet garde sa propre identité. Ceux marqués « en ligne » s'essaient tout de suite.</p></div>
+    <ul class="index">
+      <li><span class="sil"></span><span class="n"><i style="background:#F03355"></i>Skroll</span><span class="d">Jeu de soirée, solo ou multi-appareils</span><span class="s mono">Flutter · Firebase</span><span class="etat">En développement</span></li>
+      <li><span class="sil"></span><span class="n"><i style="background:#FF4F8B"></i>Flamingo Hustle</span><span class="d">Jeu mobile à un seul bouton</span><span class="s mono">React Native · Expo</span><span class="etat">En développement</span></li>
+      <li><span class="sil"></span><span class="n"><i style="background:#EFB84F"></i>CinéPick</span><span class="d">Les séances du cinéma le plus proche</span><span class="s mono">React · PWA · Firebase</span><span class="etat ligne">En ligne</span></li>
+      <li><span class="sil w"></span><span class="n"><i style="background:#2C67DC"></i>Trackly</span><span class="d">Bibliothèque unifiée jeux, séries, films, livres</span><span class="s mono">NestJS · Postgres · PWA</span><span class="etat">V1 en cours</span></li>
+    </ul>
+  </section>
+
+  <section id="parcours">
+    <div class="tete"><h2>Parcours</h2><p>Une reconversion, puis l'alternance : dans l'ordre.</p></div>
+    <div class="parcours">
+      <div><span class="mono">Avant</span><h3>Un autre métier</h3><p>Le point de départ de la reconversion (à compléter par Clément).</p></div>
+      <div><span class="mono">O'Clock</span><h3>Concepteur développeur d'applications</h3><p>Titre RNCP niveau 6. JavaScript, React, Node, SQL, et les premiers projets livrés.</p></div>
+      <div><span class="mono">Aujourd'hui</span><h3>Mastère cybersécurité, en alternance</h3><p>Live Campus, et le développement d'applications métier chez TotalEnergies Proxi Sud-Ouest.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="mono" style="color:var(--doux);margin-bottom:20px">Un projet, une alternance, une question</p>
+    <a class="mail" href="mailto:clementsimao@gmail.com">clementsimao@gmail.com</a>
+    <div class="liens"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Télécharger le CV (PDF)</a></div>
+  </section>
+
+  <footer><span>Clément Simao, 2026</span><span class="mono">Quatre projets, quatre identités</span></footer>
+</div>
+<script>
+const objets=document.querySelectorAll('.objet'),root=document.documentElement;
+const nom=document.getElementById('l-nom'),quoi=document.getElementById('l-quoi'),stack=document.getElementById('l-stack');
+function montre(o){objets.forEach(x=>x.classList.toggle('actif',x===o));root.style.setProperty('--accent',o.dataset.c);
+  nom.textContent=o.dataset.nom;quoi.textContent=o.dataset.quoi;stack.textContent=o.dataset.stack;}
+objets.forEach(o=>{o.setAttribute('aria-label',o.dataset.nom+' : '+o.dataset.quoi);
+  o.addEventListener('mouseenter',()=>montre(o));o.addEventListener('focus',()=>montre(o));});
+montre(objets[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Simao · développeur d'applications mobiles et web</title>
+<meta name="description" content="Portfolio de Clément Simao : apps mobiles, jeux et applications web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Ovo&display=swap" rel="stylesheet">
+<script>
+  /* Thème : ?theme=dark|light pour les captures, sinon le choix enregistré, sinon le système.
+     Posé avant le premier rendu : pas de flash. */
+  (function(){var q=new URLSearchParams(location.search).get('theme');
+    var t=q||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+/* Piste 4 « L'actuel, en mieux ».
+   On garde : une page, le ton à la première personne, Outfit + Ovo, les pilules, clair et sombre.
+   On change : un accent « abricot brûlé » au lieu de l'orange Bootstrap, des contrastes mesurés,
+   Ovo enfin affichée sur les titres, une seule animation d'entrée, rien de caché au défilement. */
+:root{
+  --fond:#FFFCF8; --fond-2:#FBF3EA; --carte:#FFFFFF; --texte:#1F1812; --doux:#5E554C; --filet:#E7DDD2;
+  --accent:#E8693A;        /* aplats (boutons, point du logo) : texte encre dessus, 5,4:1 */
+  --accent-texte:#B94A22;  /* liens et mots en accent sur fond clair, 5,0:1 */
+  --halo-1:#FFD9C2; --halo-2:#F7E1F0;
+  --ombre:0 1px 2px rgba(60,30,10,.06),0 10px 30px -12px rgba(60,30,10,.18);
+  --ovo:'Ovo',Georgia,serif; --outfit:'Outfit',system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --fond:#0E0C0B; --fond-2:#171311; --carte:#1B1714; --texte:#F4EEE8; --doux:#B3A79C; --filet:#2E2722;
+  --accent:#F07A45; --accent-texte:#F07A45; /* 7,0:1 sur le fond sombre */
+  --halo-1:#3A1E10; --halo-2:#2A1626;
+  --ombre:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--texte);font-family:var(--outfit);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:999px}
+.ovo{font-family:var(--ovo);font-weight:400}
+
+/* Barre de navigation (même structure qu'aujourd'hui) */
+.halo{position:absolute;inset:0 0 auto;height:620px;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 60% at 22% 0%,var(--halo-1),transparent 70%),radial-gradient(38% 55% at 78% 0%,var(--halo-2),transparent 70%)}
+nav.barre{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 8%;
+  background:color-mix(in oklab,var(--fond) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent}
+.logo{font-weight:700;font-size:30px;letter-spacing:-.01em}
+.logo b{color:var(--accent)}
+.liens{display:flex;gap:30px;padding:9px 30px;border-radius:999px;background:color-mix(in oklab,var(--carte) 70%,transparent);border:1px solid var(--filet);font-family:var(--ovo)}
+.liens a:hover{color:var(--accent-texte)}
+.actions{display:flex;gap:12px;align-items:center}
+.pilule{display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:999px;border:1px solid var(--texte);font-family:var(--ovo);transition:transform .2s,background .2s}
+.pilule:hover{transform:translateY(-2px)}
+.theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--filet);background:var(--carte);color:var(--texte);cursor:pointer;display:grid;place-items:center}
+.theme svg{width:18px;height:18px}
+.theme .lune,[data-theme=dark] .theme .soleil{display:none}
+[data-theme=dark] .theme .lune{display:block}
+.menu{display:none}
+
+/* Accueil */
+.accueil{max-width:860px;margin:0 auto;min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px 80px}
+.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--fond),0 0 0 7px var(--filet)}
+.salut{margin-top:20px;font-family:var(--ovo);font-size:24px;display:flex;align-items:center;gap:8px}
+.salut img{width:26px}
+h1{font-family:var(--ovo);font-weight:400;font-size:clamp(40px,6.4vw,72px);line-height:1.08;margin:14px 0 20px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent-texte)}
+@media (max-width:600px){h1 br{display:none}}
+.chapo{max-width:640px;color:var(--doux);font-size:18px}
+.boutons{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 32px;border-radius:999px;font-weight:500;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--ombre)}
+.btn.plein{background:var(--accent);color:#1F1812}
+.btn.contour{border:1px solid var(--texte)}
+.btn svg{width:16px;height:16px}
+
+/* Sections */
+section{padding:100px 12% 40px;scroll-margin-top:70px}
+.surtitre{display:block;text-align:center;font-family:var(--ovo);font-size:19px;color:var(--doux)}
+h2{text-align:center;font-family:var(--ovo);font-weight:400;font-size:clamp(36px,4.6vw,50px);line-height:1.15;margin:6px 0 0}
+.intro{text-align:center;max-width:640px;margin:18px auto 0;color:var(--doux)}
+
+/* À propos : le bloc photo est enfin rempli */
+.apropos{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:center;margin-top:64px}
+.portrait{position:relative;width:300px}
+.portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;border-radius:50%;background:var(--accent)}
+.portrait img{position:relative;width:300px;height:300px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--fond)}
+.portrait span{position:absolute;left:-10px;bottom:18px;background:var(--carte);color:var(--texte);border:1px solid var(--filet);border-radius:999px;padding:6px 16px;font-size:14px;box-shadow:var(--ombre)}
+.apropos p.texte{font-family:var(--ovo);font-size:18px;max-width:640px}
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;max-width:700px}
+.info{border:1px solid var(--filet);border-radius:18px;padding:22px;background:var(--carte);transition:transform .25s,box-shadow .25s}
+.info:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.info svg{width:26px;height:26px;color:var(--accent-texte)}
+.info h3{font-size:16px;font-weight:600;margin:12px 0 4px}
+.info p{font-size:14.5px;color:var(--doux);line-height:1.55}
+.outils-titre{font-family:var(--ovo);margin:32px 0 12px;color:var(--doux)}
+.outils{display:flex;flex-wrap:wrap;gap:10px}
+.outils li{list-style:none;display:flex;align-items:center;gap:8px;border:1px solid var(--filet);border-radius:12px;padding:7px 12px;font-size:14px;background:var(--carte)}
+.outils img{width:20px;height:20px;object-fit:contain}
+[data-theme=dark] .outils img.inv{filter:invert(1)}
+
+/* Projets : même carte qu'aujourd'hui, mais un visuel par projet, dans ses couleurs */
+.projets{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:56px}
+.projet{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:flex-end;justify-content:center;transition:transform .3s}
+.projet:hover{transform:translateY(-4px)}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:70px}
+.etiquette{position:relative;width:calc(100% - 40px);margin-bottom:20px;background:var(--carte);color:var(--texte);border:1px solid var(--filet);border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--ombre)}
+.etiquette h3{font-size:18px;font-weight:600;line-height:1.3}
+.etiquette p{font-size:14px;color:var(--doux);line-height:1.4}
+.etat{font-size:12.5px;font-weight:500;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1px solid var(--filet);color:var(--doux)}
+a.etat{background:var(--accent);color:#1F1812;border-color:transparent;display:inline-flex;gap:6px;align-items:center}
+a.etat svg{width:13px;height:13px}
+/* mini-objets repris de L'Étagère : la forme dit le support */
+.tel{width:96px;height:190px;border-radius:20px;padding:5px;background:#1c1c1f;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
+.tel .ecran{height:100%;border-radius:16px;overflow:hidden;position:relative}
+.fen{width:230px;height:150px;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 18px 30px -12px rgba(0,0,0,.35)}
+.fen .b{height:18px;background:#efeeea;display:flex;gap:4px;align-items:center;padding:0 8px}
+.fen .b i{width:6px;height:6px;border-radius:50%;background:#cfcdc6}
+.p-skroll{background:radial-gradient(90% 80% at 50% 20%,#2a2463,#1B1740 70%)}
+.p-skroll .ecran{background:#130F30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.p-skroll .ecran b{font:700 21px var(--outfit);color:#F03355;letter-spacing:.02em}
+.p-skroll .ecran i{width:62px;height:14px;border-radius:8px;background:#2f2a5c}
+.p-flam{background:linear-gradient(#FFD77A,#FF9F7A 60%,#FF4F8B)}
+.p-flam .ecran{background:linear-gradient(#F4D9A8 0 44%,#12C4B4 44% 50%,#2A1B4A 50%)}
+.p-flam .ecran::before{content:"";position:absolute;top:30px;left:16px;width:34px;height:34px;border-radius:50%;background:#FFB627}
+.p-flam .ecran::after{content:"";position:absolute;bottom:30px;left:50%;margin-left:-22px;width:44px;height:40px;border-radius:50%;background:#7a4a2a}
+.p-cine{background:#F7F2E9}
+[data-theme=dark] .p-cine{background:#151b19}
+.p-cine .ecran{background:#fffdf8;display:grid;place-items:center}
+.p-cine .ticket{width:70px;height:42px;background:#efb84f;border-radius:4px;transform:rotate(-7deg);display:grid;place-items:center;font:700 17px Georgia,serif;color:#18201e}
+.p-track{background:linear-gradient(135deg,#E9EEF8,#D6E0F5)}
+[data-theme=dark] .p-track{background:linear-gradient(135deg,#1a2236,#121826)}
+.p-track .g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:12px}
+.p-track .g i{aspect-ratio:2/3;border-radius:3px}
+.p-track .g u{grid-column:1/-1;height:6px;width:55%;border-radius:4px;background:#2c67dc}
+
+/* Contact : le fond existe vraiment (dessiné en CSS) */
+.contact{position:relative;padding-bottom:60px}
+.contact::before{content:"";position:absolute;inset:40px 6% 0;z-index:-1;border-radius:40px;
+  background:radial-gradient(50% 60% at 20% 30%,var(--halo-1),transparent 70%),radial-gradient(45% 55% at 85% 70%,var(--halo-2),transparent 70%)}
+form{max-width:680px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--doux)}
+label.large{grid-column:1/-1}
+input,textarea{font:inherit;font-size:16px;color:var(--texte);background:var(--carte);border:1px solid var(--filet);border-radius:12px;padding:12px 14px}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+textarea{min-height:150px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;font:inherit;font-weight:500}
+
+footer{margin-top:80px;text-align:center}
+footer .logo{font-size:26px}
+footer .mail{display:inline-flex;gap:8px;align-items:center;margin-top:6px;color:var(--doux)}
+footer .mail:hover{color:var(--accent-texte)}
+footer .bas{display:flex;justify-content:space-between;align-items:center;margin:40px 10% 0;padding:22px 0 30px;border-top:1px solid var(--filet);font-size:15px;color:var(--doux)}
+footer .bas div{display:flex;gap:30px}
+footer .bas a:hover{color:var(--accent-texte)}
+
+/* Une seule animation : l'entrée de l'accueil, courte. Le reste est visible d'emblée. */
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.accueil>*{animation:monte .6s cubic-bezier(.2,.8,.2,1) both}
+.accueil>*:nth-child(2){animation-delay:.06s}.accueil>*:nth-child(3){animation-delay:.12s}
+.accueil>*:nth-child(4){animation-delay:.18s}.accueil>*:nth-child(5){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:960px){
+  nav.barre{padding:14px 20px}
+  .liens,.actions .pilule{display:none}
+  .menu{display:grid}
+  section{padding:80px 20px 30px}
+  .apropos{grid-template-columns:1fr;gap:48px;justify-items:center}
+  .portrait,.portrait img{width:250px}.portrait img{height:250px}
+  .infos{grid-template-columns:1fr}
+  .projets{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  footer .bas{flex-direction:column;gap:12px;margin:40px 20px 0}
+}
+@media (max-width:600px){ .logo{font-size:26px} .projet{aspect-ratio:auto;flex-direction:column;align-items:center} .scene{position:relative;inset:auto;padding:28px 0 20px} .etiquette{flex-wrap:wrap} }
+</style>
+</head>
+<body>
+<div class="halo" aria-hidden="true"></div>
+
+<nav class="barre" aria-label="Navigation principale">
+  <a class="logo" href="#accueil">Clément<b>.</b></a>
+  <div class="liens"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#projets">Projets</a></div>
+  <div class="actions">
+    <a class="pilule" href="#contact">Me contacter <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="theme" type="button" aria-label="Basculer entre thème clair et thème sombre">
+      <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="theme menu" type="button" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<header class="accueil" id="accueil">
+  <img class="avatar" src="assets/profile-img.png" alt="Portrait de Clément Simao">
+  <p class="salut">Bonjour, je suis Clément <img src="assets/hand-icon.png" alt=""></p>
+  <h1>Développeur d'applications <br><em>mobiles et web</em></h1>
+  <p class="chapo">Je conçois des apps et des jeux qu'on garde sur son téléphone, et des applications web qui servent au quotidien. En parallèle, je prépare un mastère en cybersécurité, en alternance chez TotalEnergies Proxi Sud-Ouest.</p>
+  <div class="boutons">
+    <a class="btn plein" href="#projets">Voir mes projets</a>
+    <a class="btn contour" href="#">Télécharger mon CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+  </div>
+</header>
+
+<section id="apropos">
+  <span class="surtitre">Présentation</span>
+  <h2>À propos de moi</h2>
+  <div class="apropos">
+    <figure class="portrait">
+      <img src="assets/profile-img.png" alt="Clément Simao">
+      <span>Apps mobiles · web · jeux</span>
+    </figure>
+    <div>
+      <p class="texte">J'ai changé de métier pour faire ce qui me passionne : construire des applications. Après le titre de Concepteur Développeur d'Applications chez O'Clock, je prépare un mastère Expert en cybersécurité à Live Campus, en alternance chez TotalEnergies Proxi Sud-Ouest. À côté, je développe mes propres apps, de l'idée jusqu'à la publication.</p>
+      <div class="infos">
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Langages</h3><p>Dart, TypeScript, JavaScript, React, Node</p></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><h3>Formations</h3><p>Mastère cybersécurité, titre CDA niveau 6</p></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>Projets</h3><p>Apps mobiles, jeux et applications web</p></div>
+      </div>
+      <p class="outils-titre">Outils que j'utilise</p>
+      <ul class="outils">
+        <li><img src="assets/vscode.png" alt="">VS Code</li>
+        <li><img src="assets/figma.png" alt="">Figma</li>
+        <li><img src="assets/postgresql.svg" alt="">PostgreSQL</li>
+        <li><img src="assets/docker.png" alt="">Docker</li>
+        <li><img class="inv" src="assets/github.png" alt="">GitHub</li>
+        <li><img src="assets/git.png" alt="">Git</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <span class="surtitre">Mon portfolio</span>
+  <h2>Mes dernières réalisations</h2>
+  <p class="intro">Quatre projets personnels, chacun avec sa propre identité. Deux jeux mobiles, deux applications web.</p>
+  <div class="projets">
+    <article class="projet p-skroll">
+      <div class="scene"><div class="tel"><div class="ecran"><b>SKROLL</b><i></i><i></i></div></div></div>
+      <div class="etiquette"><div><h3>Skroll</h3><p>Jeu de soirée entre amis · Flutter, Firebase</p></div><span class="etat">En développement</span></div>
+    </article>
+    <article class="projet p-flam">
+      <div class="scene"><div class="tel"><div class="ecran"></div></div></div>
+      <div class="etiquette"><div><h3>Flamingo Hustle</h3><p>Jeu mobile à un seul bouton · React Native, Expo</p></div><span class="etat">En développement</span></div>
+    </article>
+    <article class="projet p-cine">
+      <div class="scene"><div class="tel"><div class="ecran"><span class="ticket">20:45</span></div></div></div>
+      <div class="etiquette"><div><h3>CinéPick</h3><p>Les séances du cinéma le plus proche · React, PWA</p></div><a class="etat" href="https://cinepick-8d952.web.app">Essayer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+    <article class="projet p-track">
+      <div class="scene"><div class="fen"><div class="b"><i></i><i></i><i></i></div><div class="g"><u></u><i style="background:#3d5a80"></i><i style="background:#c97b4a"></i><i style="background:#2e4d3a"></i><i style="background:#8a3b4c"></i><i style="background:#d9b44a"></i></div></div></div>
+      <div class="etiquette"><div><h3>Trackly</h3><p>Jeux, séries, films et livres au même endroit · NestJS, PWA</p></div><span class="etat">V1 en cours</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <span class="surtitre">Discutons ensemble</span>
+  <h2>Me contacter</h2>
+  <p class="intro">Une collaboration, une alternance, une question sur un projet : écrivez-moi, je vous réponds rapidement.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('output').textContent='Message envoyé. Je vous réponds dès que possible.'">
+    <label>Votre nom<input name="name" autocomplete="name" required></label>
+    <label>Votre e-mail<input name="email" type="email" autocomplete="email" required></label>
+    <label class="large">Votre message<textarea name="message" required></textarea></label>
+    <button class="btn plein" type="submit">Envoyer le message</button>
+    <output class="large" style="grid-column:1/-1;text-align:center;color:var(--doux)" aria-live="polite"></output>
+  </form>
+</section>
+
+<footer>
+  <a class="logo" href="#accueil">Clément<b>.</b></a><br>
+  <a class="mail" href="mailto:clementsimao@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>clementsimao@gmail.com</a>
+  <div class="bas"><span>© 2026 Clément Simao</span><div><a href="https://github.com/Clemsimao">GitHub</a><a href="https://www.linkedin.com/in/clemsimao/">LinkedIn</a></div></div>
+</footer>
+
+<script>
+document.querySelector('.theme:not(.menu)').addEventListener('click',function(){
+  var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;localStorage.setItem('theme',t);
+});
+</script>
+</body>
+</html>
